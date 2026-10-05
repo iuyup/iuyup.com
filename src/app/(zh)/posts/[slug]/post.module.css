@@ -64,6 +64,9 @@
   padding-top: clamp(2.15rem, 3.5vw, 3rem);
   position: sticky;
   top: clamp(3rem, 5vw, 5.5rem);
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .eyebrow,
@@ -461,6 +464,8 @@
   }
 
   .masthead {
+    max-height: none;
+    overflow-y: visible;
     padding-bottom: 2.6rem;
     position: static;
     top: auto;

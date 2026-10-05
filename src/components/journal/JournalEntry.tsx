@@ -7,6 +7,8 @@ import rehypeHighlight from "rehype-highlight";
 import Comments from "@/components/ui/Comments";
 import ArticleToolbar from "@/components/ui/ArticleToolbar";
 import JsonLd from "@/components/JsonLd";
+import ArticleToc from "./ArticleToc";
+import { rehypeHeadingIds } from "@/lib/rehype-heading-ids";
 import type { ContentDocument } from "@/lib/content";
 import type { HomeLocale } from "@/lib/home-content";
 import { DEFAULT_OG_IMAGE_PATH, SITE_URL, toAbsoluteSiteUrl } from "@/lib/site";
@@ -140,6 +142,7 @@ export default function JournalEntry({
                   /back
                 </Link>
               </div>
+              <ArticleToc key={canonical} locale={locale} />
             </header>
 
             <div className={styles.readingColumn}>
@@ -175,6 +178,7 @@ export default function JournalEntry({
                     options={{
                       mdxOptions: {
                         rehypePlugins: [
+                          rehypeHeadingIds,
                           [
                             rehypePrettyCode,
                             {
@@ -192,7 +196,7 @@ export default function JournalEntry({
                 ) : (
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm]}
-                    rehypePlugins={[rehypeHighlight]}
+                    rehypePlugins={[rehypeHeadingIds, rehypeHighlight]}
                     components={markdownComponents}
                   >
                     {filteredContent}

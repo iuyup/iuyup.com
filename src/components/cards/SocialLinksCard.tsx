@@ -173,7 +173,7 @@ export function SocialLinksCard({ tag = 'default', locale = 'zh-CN' }: SocialLin
         {/* Social links */}
         <ul className="flex flex-col gap-2 items-center">
           <SocialItem href="https://github.com/iuyup" label="GitHub" icon={<GitHubIcon />} />
-          <SocialItem href="mailto:23yntong@stu.edu.cn" label="Email" icon={<EmailIcon />} />
+          <SocialItem href="mailto:iuyup369@gmail.com" label="Email" icon={<EmailIcon />} />
           <SocialItem href="https://www.zhihu.com/people/ding-wen-xuan-86-64" label={locale === 'en' ? 'Zhihu' : '知乎'} icon={<ZhihuIcon />} />
           <SocialItem href="https://juejin.cn/user/3317694868761003" label={locale === 'en' ? 'Juejin' : '掘金'} icon={<JuejinIcon />} />
         </ul>

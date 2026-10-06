@@ -143,7 +143,7 @@ export default function JournalIndex({
               <a href="https://github.com/iuyup" target="_blank" rel="noopener noreferrer">
                 GitHub
               </a>
-              <a href="mailto:tyn2005315@gmail.com">Email</a>
+              <a href="mailto:iuyup369@gmail.com">Email</a>
             </div>
           </div>
         </footer>

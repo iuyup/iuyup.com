@@ -31,7 +31,7 @@ export function FooterCard({ tag = 'default' }: FooterCardProps) {
           <a href="https://github.com/iuyup" target="_blank" rel="noopener noreferrer" className="hover:text-[#2C2C2C] transition-colors" style={{ color: variant.textSecondary }}>
             GitHub
           </a>
-          <a href="mailto:tyn2005315@gmail.com" className="hover:text-[#2C2C2C] transition-colors" style={{ color: variant.textSecondary }}>
+          <a href="mailto:iuyup369@gmail.com" className="hover:text-[#2C2C2C] transition-colors" style={{ color: variant.textSecondary }}>
             Email
           </a>
         </div>

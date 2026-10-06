@@ -160,7 +160,7 @@ export default function AboutPage() {
                 GitHub
                 <IconArrowUpRight size={14} stroke={1.8} aria-hidden="true" />
               </a>
-              <a href="mailto:tyn2005315@gmail.com">
+              <a href="mailto:iuyup369@gmail.com">
                 <IconMail size={18} stroke={1.8} aria-hidden="true" />
                 Email
                 <IconArrowUpRight size={14} stroke={1.8} aria-hidden="true" />

@@ -2,7 +2,7 @@
 title: 用上 Meta Muse 之后，我最喜欢的是能跟它聊着改
 date: 2026-09-19
 summary: 第一次体验 Meta Muse：查票时实时看它操作浏览器，用聊天把快讯改成双语，再打开 Soul、Memory 和 Identity 看它如何记录偏好。最让我想继续用的，是这种自然、快速的“聊着改”。
-image: https://cdn.sanity.io/images/rnbye9v9/production/6897bfa5517a7d718b9651e719676428b47df6d5-1983x793.jpg
+image: /picture/meta-muse/cover.jpg
 tags:
   - Meta Muse
   - AI
@@ -24,11 +24,11 @@ tags:
 
 我走的是信用卡。页面写着会扣 1 美元，并在 5—7 个工作日内退回，所以这笔钱是年龄验证用的，不能当成订阅价格。
 
-[![信用卡年龄验证页面](https://cdn.sanity.io/images/rnbye9v9/production/d0e17dc464b7deb127ced2cc243953ac8cc0ef05-1206x2622.jpg)](https://cdn.sanity.io/images/rnbye9v9/production/d0e17dc464b7deb127ced2cc243953ac8cc0ef05-1206x2622.jpg)
+[![信用卡年龄验证页面](/picture/meta-muse/age-verification.jpg)](/picture/meta-muse/age-verification.jpg)
 
 扣款之后也没有立刻进去，又等了一小会。页面提示“Your agent isn't ready”，下面说还没有为我的账号找到准备好的机器，让我稍后再来。
 
-[![智能体尚未准备好](https://cdn.sanity.io/images/rnbye9v9/production/6d4e76752ff578c2626e308bcbc91f96b90ef213-1206x2622.jpg)](https://cdn.sanity.io/images/rnbye9v9/production/6d4e76752ff578c2626e308bcbc91f96b90ef213-1206x2622.jpg)
+[![智能体尚未准备好](/picture/meta-muse/agent-not-ready.jpg)](/picture/meta-muse/agent-not-ready.jpg)
 
 结合后面的介绍看，它有自己的电脑和浏览器，可以在用户离开之后继续工作。这个等待页应该和运行环境的准备有关，不过我没有进一步确认具体原因。
 
@@ -46,7 +46,7 @@ tags:
 
 除了聊天，它还有动态、创意和目标这些页面。目标里能看到健康、人际关系、事业、兴趣等分类，想让你把一些长期的事情也交给它跟进。
 
-[![目标页面](https://cdn.sanity.io/images/rnbye9v9/production/ad776807c914e49660fd567776b4a145aa2ab2e7-1206x2622.jpg)](https://cdn.sanity.io/images/rnbye9v9/production/ad776807c914e49660fd567776b4a145aa2ab2e7-1206x2622.jpg)
+[![目标页面](/picture/meta-muse/target-page.jpg)](/picture/meta-muse/target-page.jpg)
 
 这些入口看起来挺丰富，但这次我更想知道的是：给它一个实际需求，它到底能不能动起来。
 
@@ -60,13 +60,13 @@ tags:
 
 这里我觉得做得挺好的：聊天里会出现一个浏览器小窗，可以实时看到它的 computer use。它打开网页、填车站、查询，整个过程能直接看见，也可以点进去打开浏览器。
 
-[![实时查看 Muse 操作 12306](https://cdn.sanity.io/images/rnbye9v9/production/164d361feb8a539e153b5e64081b99f016a27d3a-1206x2622.jpg)](https://cdn.sanity.io/images/rnbye9v9/production/164d361feb8a539e153b5e64081b99f016a27d3a-1206x2622.jpg)
+[![实时查看 Muse 操作 12306](/picture/meta-muse/live-12306.jpg)](/picture/meta-muse/live-12306.jpg)
 
 实际看着它操作，我的感觉是挺流畅的。查得也快，确实有在帮我把事情往下做，没有明显等很久的感觉。
 
 最后它返回了不同席别的价格和余票情况，说硬座已经没票，可以候补，另外还有无座和卧铺选项。它也修正了前面提到的到达时间，说之前给的是旧时刻。
 
-[![当次测试返回的查询结果](https://cdn.sanity.io/images/rnbye9v9/production/b91caaa45b76b17d26745bdccb352068982ed643-1206x2622.jpg)](https://cdn.sanity.io/images/rnbye9v9/production/b91caaa45b76b17d26745bdccb352068982ed643-1206x2622.jpg)
+[![当次测试返回的查询结果](/picture/meta-muse/ticket-results.jpg)](/picture/meta-muse/ticket-results.jpg)
 
 这是当次测试里 Muse 返回的结果，截图中的价格和余票不作为现在的出行参考。
 
@@ -88,7 +88,7 @@ tags:
 
 回到那个页面，标题和正文已经变成中英双语，中文在上，英文在下。原来的内容就在那个位置更新了，读起来很方便。
 
-[![通过聊天修改后的双语快讯](https://cdn.sanity.io/images/rnbye9v9/production/5caf7f96ed94ec18b9320eeb379e33d578818979-1206x2622.jpg)](https://cdn.sanity.io/images/rnbye9v9/production/5caf7f96ed94ec18b9320eeb379e33d578818979-1206x2622.jpg)
+[![通过聊天修改后的双语快讯](/picture/meta-muse/bilingual-brief.jpg)](/picture/meta-muse/bilingual-brief.jpg)
 
 这里主要展示内容格式的变化，快讯里的新闻事实我没有单独核验。
 
@@ -110,7 +110,7 @@ tags:
 
 我提出双语要求之后，它说后续的新快讯也会采用双语，标题也会一起调整。
 
-[![Muse 对快讯生成机制的解释](https://cdn.sanity.io/images/rnbye9v9/production/0a148c65df20acd1da4c4b8bebe47814fff62dac-1206x2622.jpg)](https://cdn.sanity.io/images/rnbye9v9/production/0a148c65df20acd1da4c4b8bebe47814fff62dac-1206x2622.jpg)
+[![Muse 对快讯生成机制的解释](/picture/meta-muse/brief-explained.jpg)](/picture/meta-muse/brief-explained.jpg)
 
 这是 Muse 在对话里对机制的说明，还不能全部当成已经验证过的实际表现。
 
@@ -130,11 +130,11 @@ tags:
 
 SOUL.md 写的是它做事和交流的一些原则，比如少说客套话，有自己的判断，遇到事情先尝试解决，再来提问，以及谨慎对待访问用户信息的权限。
 
-[![SOUL.md](https://cdn.sanity.io/images/rnbye9v9/production/a5ba472fefb46e4f132f50c240f5e7b43367001a-1206x2622.jpg)](https://cdn.sanity.io/images/rnbye9v9/production/a5ba472fefb46e4f132f50c240f5e7b43367001a-1206x2622.jpg)
+[![SOUL.md](/picture/meta-muse/soul.jpg)](/picture/meta-muse/soul.jpg)
 
 MEMORY.md 记录关于用户的长期信息。它把内容分成事实、偏好和约定，我打开的时候，里面已经有了“用简体中文交流”这一条。
 
-[![MEMORY.md](https://cdn.sanity.io/images/rnbye9v9/production/128d03dc280c20fa3035b9734a3250823df705a5-1206x2622.jpg)](https://cdn.sanity.io/images/rnbye9v9/production/128d03dc280c20fa3035b9734a3250823df705a5-1206x2622.jpg)
+[![MEMORY.md](/picture/meta-muse/memory.jpg)](/picture/meta-muse/memory.jpg)
 
 页面说明写着，它会在每次对话开始时读取这些记忆，并在夜间整理。用户可以直接修改，也可以让它忘记某件事。它还特意说明，这些内容代表它对用户的理解，可能会过时。
 
@@ -142,7 +142,7 @@ MEMORY.md 记录关于用户的长期信息。它把内容分成事实、偏好�
 
 IDENTITY.md 则是名字、角色、风格和代表 emoji 这些内容。我之前选的 Marvel 已经写进去了，其他几项还留着模板提示。
 
-[![IDENTITY.md](https://cdn.sanity.io/images/rnbye9v9/production/b2a0beb2eb331c2dacd3eb3c0645e0e7fb5811ec-1206x2622.jpg)](https://cdn.sanity.io/images/rnbye9v9/production/b2a0beb2eb331c2dacd3eb3c0645e0e7fb5811ec-1206x2622.jpg)
+[![IDENTITY.md](/picture/meta-muse/identity.jpg)](/picture/meta-muse/identity.jpg)
 
 这些文件让我觉得比较实在。它在聊天里说“记住了”，我还能打开看一眼，知道它到底记成了什么。
 

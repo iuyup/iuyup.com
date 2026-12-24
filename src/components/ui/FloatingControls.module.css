@@ -295,24 +295,6 @@
   color: var(--text-secondary);
 }
 
-:global([data-theme="dark"]) .root {
-  --control-surface: rgb(36 33 31 / 0.94);
-  --control-border: rgb(207 138 107 / 0.48);
-  --control-accent: #cf8a6b;
-  --control-accent-strong: #e0a184;
-  --control-shadow: 0 0.65rem 1.25rem rgb(0 0 0 / 0.28);
-}
-
-:global([data-theme="dark"]) .panel {
-  background: rgb(36 33 31 / 0.96);
-  border-color: rgb(74 68 61 / 0.95);
-  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.34);
-}
-
-:global([data-theme="dark"]) .option + .option {
-  border-top-color: rgb(74 68 61 / 0.9);
-}
-
 @media (max-width: 560px) {
   .root {
     bottom: calc(24px + env(safe-area-inset-bottom, 0px));

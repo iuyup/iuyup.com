@@ -1,5 +1,6 @@
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
+import MonetBackground from "@/components/layout/MonetBackground";
 import type { ContentItem } from "@/lib/content";
 import type { HomeLocale } from "@/lib/home-content";
 import { SITE_URL } from "@/lib/site";
@@ -70,6 +71,7 @@ export default function JournalIndex({
     <>
       <JsonLd data={jsonLd} />
       <main lang={locale} className={styles.page}>
+        <MonetBackground />
         <div className={styles.shell}>
           <nav className={styles.toolbar} aria-label={isEnglish ? `${title} actions` : `${title}操作`}>
             <Link href={homeHref}>{isEnglish ? "← Home" : "← 首页"}</Link>

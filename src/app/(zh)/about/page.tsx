@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   IconArrowUpRight,
@@ -10,7 +9,7 @@ import {
 } from "@tabler/icons-react";
 import { externalFeeds, siteProfile, siteTimeline } from "@/lib/about";
 import { DEFAULT_OG_IMAGE_PATH, RSS_URL, SITE_URL } from "@/lib/site";
-import monetBackground from "@/assets/monet-background-3840.jpg";
+import MonetBackground from "@/components/layout/MonetBackground";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
@@ -42,19 +41,7 @@ const interests = ["AI Agent 与开源项目", "把技术问题写清楚", "R&B�
 export default function AboutPage() {
   return (
     <main className={styles.page}>
-      <div className={styles.background} aria-hidden="true">
-        <Image
-          src={monetBackground}
-          alt=""
-          fill
-          preload
-          sizes="100vw"
-          quality={75}
-          className="object-cover"
-          style={{ filter: "saturate(0.7)" }}
-        />
-        <div className={styles.backgroundOverlay} />
-      </div>
+      <MonetBackground saturation={0.7} />
 
       <div className={styles.pageContent}>
         <header className={styles.header}>

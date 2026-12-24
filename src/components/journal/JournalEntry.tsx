@@ -7,6 +7,7 @@ import rehypeHighlight from "rehype-highlight";
 import Comments from "@/components/ui/Comments";
 import ArticleToolbar from "@/components/ui/ArticleToolbar";
 import JsonLd from "@/components/JsonLd";
+import MonetBackground from "@/components/layout/MonetBackground";
 import type { ContentDocument } from "@/lib/content";
 import type { HomeLocale } from "@/lib/home-content";
 import { DEFAULT_OG_IMAGE_PATH, SITE_URL, toAbsoluteSiteUrl } from "@/lib/site";
@@ -111,6 +112,7 @@ export default function JournalEntry({
     <>
       <JsonLd data={jsonLd} />
       <main lang={locale} className={styles.page}>
+        <MonetBackground />
         <article className={styles.article}>
           <ArticleToolbar locale={locale} indexHref={indexHref} indexLabel={indexLabel} />
           <div className={styles.rule} />

@@ -1,10 +1,12 @@
-import Image from "next/image";
 import JsonLd from "@/components/JsonLd";
 import HeroSection from "@/components/layout/HeroSection";
+import MonetBackground from "@/components/layout/MonetBackground";
 import BentoGrid from "@/components/BentoGrid";
-import monetBackground from "@/assets/monet-background-3840.jpg";
 import type { ContentItem } from "@/lib/content";
 import type { HomeLocale } from "@/lib/home-content";
+
+const HOME_OVERLAY =
+  "linear-gradient(to bottom, rgba(245,240,235,0.15) 0%, rgba(245,240,235,0.15) 50%, rgba(245,240,235,0.7) 85%, #F5F0EB 100%)";
 
 interface HomeLandingProps {
   locale: HomeLocale;
@@ -17,25 +19,7 @@ export default function HomeLanding({ locale, posts, jsonLd }: HomeLandingProps)
     <div lang={locale}>
       <JsonLd data={jsonLd} />
       <div className="min-h-screen" style={{ background: "var(--bg)", color: "var(--text)" }}>
-        <div className="fixed inset-0 z-0">
-          <Image
-            src={monetBackground}
-            alt=""
-            fill
-            preload
-            sizes="100vw"
-            quality={75}
-            className="object-cover"
-            style={{ filter: "saturate(0.7)" }}
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to bottom, rgba(245,240,235,0.15) 0%, rgba(245,240,235,0.15) 50%, rgba(245,240,235,0.7) 85%, #F5F0EB 100%)",
-            }}
-          />
-        </div>
+        <MonetBackground className="z-0" overlay={HOME_OVERLAY} saturation={0.7} />
 
         <HeroSection />
         <BentoGrid locale={locale} posts={posts} />

@@ -55,6 +55,9 @@ const mdxComponents = {
   blockquote: (props: React.HTMLAttributes<HTMLQuoteElement>) => <blockquote {...props} />,
   code: (props: React.HTMLAttributes<HTMLElement>) => <code {...props} />,
   pre: (props: React.HTMLAttributes<HTMLPreElement>) => <pre {...props} />,
+  // Eager images are preloaded with every prefetched link to the article, even from the home page.
+  // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- Markdown supplies src and alt, not dimensions.
+  img: (props: React.ImgHTMLAttributes<HTMLImageElement>) => <img loading="lazy" decoding="async" {...props} />,
   hr: () => <hr />,
   strong: (props: React.HTMLAttributes<HTMLElement>) => <strong {...props} />,
 };

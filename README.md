@@ -19,6 +19,8 @@
 
 ## 验证
 
+每次推送都会由 GitHub Actions（`.github/workflows/ci.yml`）运行前端的 lint、测试、构建，以及 Go 的 vet 和测试。CI 构建使用本地 Markdown，不访问 Sanity。本地可单独运行：
+
 - `npm test`：聊天请求、流中断、发布规则和浏览量回归测试。
 - `npm run lint` 与 `npm run build`：前端检查和生产构建。构建需要访问 Google Fonts 与 Sanity。
 - 在 `services/api-go` 执行 `go test ./...` 和 `go vet ./...`。

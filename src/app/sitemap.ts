@@ -1,9 +1,9 @@
 import { MetadataRoute } from "next";
-import type { ContentItem } from "@/lib/content";
+import type { ContentCollection, ContentItem } from "@/lib/content";
 import { getAllNotes } from "@/lib/notes";
 import { getAllPosts } from "@/lib/posts";
 import { getAllEnglishNotes, getAllEnglishPosts } from "@/lib/english-content";
-import { getEnglishSlug, getSourceSlug, type TranslatedCollection } from "@/lib/content-translations";
+import { getEnglishSlug } from "@/lib/content-translations";
 import { SITE_URL } from "@/lib/site";
 
 function toValidDate(value: string | undefined): Date | undefined {
@@ -29,12 +29,12 @@ function collectionPages(
   baseUrl: string,
   path: string,
   entries: ContentItem[],
-  collection: TranslatedCollection,
+  collection: ContentCollection,
   locale: "zh-CN" | "en" = "zh-CN"
 ): MetadataRoute.Sitemap {
   return entries.map((entry) => {
     const lastModified = toValidDate(entry.updated) ?? toValidDate(entry.date);
-    const sourceSlug = locale === "en" ? entry.sourceSlug ?? getSourceSlug(collection, entry.slug) : entry.slug;
+    const sourceSlug = locale === "en" ? entry.sourceSlug : entry.slug;
     const englishSlug = locale === "en" ? entry.slug : getEnglishSlug(collection, entry.slug);
     const alternates = sourceSlug && englishSlug
       ? {

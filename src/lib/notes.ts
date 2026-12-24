@@ -1,13 +1,9 @@
-import type { ContentDocument, ContentItem } from "@/lib/content";
-import { getAllContentWithCms, getContentBySlugWithCms } from "@/lib/cms-content";
+import { getAllContent, getContentBySlug } from "@/lib/content";
 
-export type Note = ContentItem;
-export type NoteDocument = ContentDocument;
-
-export async function getAllNotes(): Promise<Note[]> {
-  return getAllContentWithCms("notes");
+export async function getAllNotes() {
+  return getAllContent("notes");
 }
 
-export async function getNoteBySlug(rawSlug: string): Promise<NoteDocument | null> {
-  return getContentBySlugWithCms("notes", rawSlug);
+export async function getNoteBySlug(rawSlug: string) {
+  return getContentBySlug("notes", rawSlug);
 }

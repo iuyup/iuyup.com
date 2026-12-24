@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"strings"
 	"syscall"
 	"time"
@@ -89,28 +90,17 @@ func newChatClient(logger *slog.Logger, promptBuilder deepseek.PromptBuilder) ch
 	})
 }
 
+// newPromptBuilder indexes the articles shipped with this build. Missing content
+// stops startup, so a broken image never replaces a working deployment.
 func newPromptBuilder(logger *slog.Logger) deepseek.PromptBuilder {
-	if envOrDefault("CONTENT_SOURCE", "sanity") != "local" {
-		source, err := rag.NewSanitySource(envOrDefault("SANITY_PROJECT_ID", "rnbye9v9"), envOrDefault("SANITY_DATASET", "production"), logger)
-		if err != nil {
-			logger.Error("invalid published retrieval configuration", "error", err)
-			os.Exit(1)
-		}
-		if err := source.LoadLocalPublications(envOrDefault("CONTENT_DIR", "../../content")); err != nil {
-			logger.Error("load local publication allowlist", "error", err)
-			os.Exit(1)
-		}
-		logger.Info("RAG retrieval uses published Sanity content on each chat turn")
-		return source
-	}
-	postsDirectory := envOrDefault("POSTS_DIR", "../../content/posts")
-	index, err := rag.Load(postsDirectory)
+	contentDirectory := envOrDefault("CONTENT_DIR", "../../content")
+	index, err := rag.Load(filepath.Join(contentDirectory, "posts"), filepath.Join(contentDirectory, "notes"))
 	if err != nil {
-		logger.Warn("RAG retrieval disabled: could not load posts", "directory", postsDirectory, "error", err)
-		return nil
+		logger.Error("load articles for retrieval", "directory", contentDirectory, "error", err)
+		os.Exit(1)
 	}
 
-	logger.Info("RAG retrieval loaded", "directory", postsDirectory, "chunks", index.ChunkCount())
+	logger.Info("RAG retrieval loaded", "directory", contentDirectory, "chunks", index.ChunkCount())
 	return index
 }
 

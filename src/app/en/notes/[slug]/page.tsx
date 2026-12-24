@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import JournalEntry from "@/components/journal/JournalEntry";
 import { getAllEnglishNotes, getEnglishNoteBySlug } from "@/lib/english-content";
-import { getSourceSlug } from "@/lib/content-translations";
 import { estimateReadingTimeMinutes } from "@/lib/reading-time";
 import { DEFAULT_OG_IMAGE_PATH } from "@/lib/site";
 
@@ -22,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const description = note.frontmatter.summary || note.content.slice(0, 160);
   const image = note.frontmatter.image || DEFAULT_OG_IMAGE_PATH;
   const canonical = `/en/notes/${encodeURIComponent(note.slug)}`;
-  const sourceSlug = note.frontmatter.sourceSlug ?? getSourceSlug("notes", note.slug);
+  const sourceSlug = note.frontmatter.sourceSlug;
   const modifiedTime = note.frontmatter.updated || note.frontmatter.date;
 
   return {

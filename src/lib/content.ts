@@ -102,6 +102,7 @@ export function getAllContent(collection: ContentCollection, locale: ContentLoca
   }
 
   const items = files
+    .sort()
     .filter((file) => file.endsWith(".mdx") || file.endsWith(".md"))
     .map((file) => {
       const slug = file.replace(/\.mdx?$/, "");

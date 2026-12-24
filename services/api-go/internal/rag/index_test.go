@@ -37,6 +37,24 @@ date: 2026-07-17
 	}
 }
 
+func TestLoadCombinesDirectoriesAndRejectsMissingOnes(t *testing.T) {
+	postsDirectory, notesDirectory := t.TempDir(), t.TempDir()
+	writePost(t, postsDirectory, "go.md", "---\ntitle: Go 并发实践\n---\nGo 语言适合构建高并发接口。")
+	writePost(t, notesDirectory, "shenzhen.md", "---\ntitle: 租房经验\n---\n在深圳租房要多跑楼。")
+
+	index, err := Load(postsDirectory, notesDirectory)
+	if err != nil {
+		t.Fatalf("load content: %v", err)
+	}
+	if results := index.Search("深圳租房", 1); len(results) != 1 || results[0].Title != "租房经验" {
+		t.Fatalf("note missing from results: %#v", results)
+	}
+
+	if _, err := Load(postsDirectory, filepath.Join(notesDirectory, "missing")); err == nil {
+		t.Fatal("a missing directory must fail instead of dropping its articles")
+	}
+}
+
 func TestBuildSystemPromptAddsRetrievedContext(t *testing.T) {
 	postsDirectory := t.TempDir()
 	writePost(t, postsDirectory, "agent.md", `---

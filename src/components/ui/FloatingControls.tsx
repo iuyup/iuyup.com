@@ -11,11 +11,8 @@ import {
   useRef,
   useState,
 } from "react";
-import {
-  getEnglishSlug,
-  getSourceSlug,
-  type TranslatedCollection,
-} from "@/lib/content-translations";
+import type { ContentCollection } from "@/lib/content";
+import type { TranslationPairs } from "@/lib/content-translations";
 import {
   parseSiteViewsOwnerHash,
 } from "@/lib/site-views-core";
@@ -44,7 +41,8 @@ function routeSlug(pathname: string, prefix: string) {
 
 function translatedEntryHref(
   pathname: string,
-  collection: TranslatedCollection,
+  translations: TranslationPairs,
+  collection: ContentCollection,
   direction: "toEnglish" | "toChinese"
 ) {
   const prefix = direction === "toEnglish" ? `/${collection}` : `/en/${collection}`;
@@ -55,8 +53,8 @@ function translatedEntryHref(
 
   const translatedSlug =
     direction === "toEnglish"
-      ? getEnglishSlug(collection, slug)
-      : getSourceSlug(collection, slug);
+      ? translations[collection].find((pair) => pair.sourceSlug === slug)?.englishSlug
+      : translations[collection].find((pair) => pair.englishSlug === slug)?.sourceSlug;
 
   if (!translatedSlug) {
     return null;
@@ -66,7 +64,7 @@ function translatedEntryHref(
   return `${targetPrefix}/${encodeURIComponent(translatedSlug)}`;
 }
 
-function languageHrefs(pathname: string) {
+function languageHrefs(pathname: string, translations: TranslationPairs) {
   if (pathname === "/en" || pathname === "/") {
     return { chinese: "/", english: "/en", hasPair: true };
   }
@@ -79,8 +77,8 @@ function languageHrefs(pathname: string) {
     return { chinese: "/notes", english: "/en/notes", hasPair: true };
   }
 
-  const englishPost = translatedEntryHref(pathname, "posts", "toEnglish");
-  const chinesePost = translatedEntryHref(pathname, "posts", "toChinese");
+  const englishPost = translatedEntryHref(pathname, translations, "posts", "toEnglish");
+  const chinesePost = translatedEntryHref(pathname, translations, "posts", "toChinese");
   if (englishPost) {
     return { chinese: pathname, english: englishPost, hasPair: true };
   }
@@ -88,8 +86,8 @@ function languageHrefs(pathname: string) {
     return { chinese: chinesePost, english: pathname, hasPair: true };
   }
 
-  const englishNote = translatedEntryHref(pathname, "notes", "toEnglish");
-  const chineseNote = translatedEntryHref(pathname, "notes", "toChinese");
+  const englishNote = translatedEntryHref(pathname, translations, "notes", "toEnglish");
+  const chineseNote = translatedEntryHref(pathname, translations, "notes", "toChinese");
   if (englishNote) {
     return { chinese: pathname, english: englishNote, hasPair: true };
   }
@@ -151,14 +149,18 @@ function formatSiteViews(total: number, locale: string) {
   }).format(total);
 }
 
-interface FloatingControlsForPathProps {
+interface FloatingControlsProps {
+  translations: TranslationPairs;
+}
+
+interface FloatingControlsForPathProps extends FloatingControlsProps {
   pathname: string;
 }
 
-function FloatingControlsForPath({ pathname }: FloatingControlsForPathProps) {
+function FloatingControlsForPath({ pathname, translations }: FloatingControlsForPathProps) {
   const targetId = journalTargetId(pathname);
   const isEnglish = pathname === "/en" || pathname.startsWith("/en/");
-  const hrefs = languageHrefs(pathname);
+  const hrefs = languageHrefs(pathname, translations);
   const isChineseJournalEntry =
     !isEnglish &&
     (routeSlug(pathname, "/posts") !== null || routeSlug(pathname, "/notes") !== null);
@@ -508,12 +510,8 @@ function FloatingControlsForPath({ pathname }: FloatingControlsForPathProps) {
   );
 }
 
-export default function FloatingControls() {
+export default function FloatingControls({ translations }: FloatingControlsProps) {
   const pathname = usePathname();
 
-  if (pathname.startsWith("/studio")) {
-    return null;
-  }
-
-  return <FloatingControlsForPath key={pathname} pathname={pathname} />;
+  return <FloatingControlsForPath key={pathname} pathname={pathname} translations={translations} />;
 }

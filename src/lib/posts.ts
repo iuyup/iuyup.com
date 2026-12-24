@@ -1,14 +1,9 @@
-import type { ContentDocument, ContentFrontmatter, ContentItem } from "@/lib/content";
-import { getAllContentWithCms, getContentBySlugWithCms } from "@/lib/cms-content";
+import { getAllContent, getContentBySlug } from "@/lib/content";
 
-export type PostFrontmatter = ContentFrontmatter;
-export type Post = ContentItem;
-export type PostDocument = ContentDocument;
-
-export async function getAllPosts(): Promise<Post[]> {
-  return getAllContentWithCms("posts");
+export async function getAllPosts() {
+  return getAllContent("posts");
 }
 
-export async function getPostBySlug(rawSlug: string): Promise<PostDocument | null> {
-  return getContentBySlugWithCms("posts", rawSlug);
+export async function getPostBySlug(rawSlug: string) {
+  return getContentBySlug("posts", rawSlug);
 }

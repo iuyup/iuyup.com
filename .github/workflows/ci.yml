@@ -22,11 +22,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
-      # Build from the Markdown in this repository so CI does not depend on Sanity.
       # The build also runs the TypeScript check.
       - run: npm run build
-        env:
-          CONTENT_SOURCE: local
 
   api:
     runs-on: ubuntu-latest
